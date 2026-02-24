@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Nursery</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+body{
+  font-family:'Segoe UI', sans-serif;
+  background:#f3f7f3;
+  padding-top:70px;
+}
+
+/* NAVBAR */
+.navbar{
+  background:#1f6b3b;
+}
+
+/* NESTED DROPDOWN */
+.dropdown-submenu{
+  position: relative;
+}
+.dropdown-submenu .dropdown-menu{
+  top:0;
+  left:100%;
+  display:none;
+}
+.dropdown-submenu:hover .dropdown-menu{
+  display:block;
+}
+
+/* CARD */
+.glass-card{
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(10px);
+  border-radius:20px;
+  box-shadow:0 15px 30px rgba(0,0,0,0.15);
+  transition:0.5s;
+}
+.card img{
+  height:220px;
+  object-fit:cover;
+  border-radius:20px 20px 0 0;
+}
+
+/* SLIDER */
+.slider-wrapper{
+  position:relative;
+  overflow:hidden;
+}
+.slider-track{
+  display:flex;
+  transition:transform 0.6s ease;
+}
+.slide{
+  min-width:100%;
+  display:flex;
+  justify-content:center;
+}
+.slide.active .glass-card{
+  transform:scale(1.1);
+}
+
+/* ARROWS */
+.arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:#1f6b3b;
+  color:#fff;
+  border:none;
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  font-size:20px;
+  cursor:pointer;
+  z-index:10;
+}
+.arrow.left{ left:10px; }
+.arrow.right{ right:10px; }
+
+.arrow:hover{
+  background:#14502c;
+}
+
+/* LOGIN FORM */
+.login-card{
+  max-width:400px;
+  margin:auto;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">Green Nursery</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Plants</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Indoor</a></li>
+
+            <li class="dropdown-submenu">
+              <a class="dropdown-item" href="#">Outdoor ▸</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Flower Plants</a></li>
+                <li><a class="dropdown-item" href="#">Garden Plants</a></li>
+              </ul>
+            </li>
+
+            <li><a class="dropdown-item" href="#">Medicinal</a></li>
+          </ul>
+        </li>
+
+        <!-- LOGIN LINK -->
+        <li class="nav-item">
+  <a class="nav-link" href="login.html">Login</a>
+</li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- CARDS -->
+<section class="container my-5 text-center">
+  <h2 class="mb-4">Our Plants</h2>
+
+  <div class="slider-wrapper">
+
+    <button class="arrow left" onclick="prevCard()">
+      <i class="fas fa-chevron-left"></i>
+    </button>
+
+    <button class="arrow right" onclick="nextCard()">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+
+    <div class="slider-track" id="track">
+
+      <div class="slide active">
+        <div class="card glass-card">
+          <img src="flower1.jpg">
+          <div class="card-body">
+            <h5>Flower Plant</h5>
+            <p>Beautiful blooming plant</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="card glass-card">
+          <img src="flower2.webp">
+          <div class="card-body">
+            <h5>Indoor Plant</h5>
+            <p>Perfect for home</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="card glass-card">
+          <img src="flower4.JPEG">
+          <div class="card-body">
+            <h5>Garden Plant</h5>
+            <p>Fresh & green</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+let index = 0;
+const slides = document.querySelectorAll(".slide");
+const track = document.getElementById("track");
+
+function updateSlide(){
+  slides.forEach(s => s.classList.remove("active"));
+  slides[index].classList.add("active");
+  track.style.transform = `translateX(-${index * 100}%)`;
+}
+
+function nextCard(){
+  index = (index + 1) % slides.length;
+  updateSlide();
+}
+
+function prevCard(){
+  index = (index - 1 + slides.length) % slides.length;
+  updateSlide();
+}
+</script>
+
+</body>
+</html>
